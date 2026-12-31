@@ -26,6 +26,8 @@ const audio = new AudioEngine();
 audio.setVolume(save.settings.volume, save.settings.muted, save.settings.musicEnabled);
 
 const gfx = new GraphicsEngine(save.settings.fov);
+// Start with a lightweight renderer; the Settings menu can restore higher quality.
+save.settings.preset = 'low';
 gfx.applyPreset(save.settings.preset);
 
 const weather = new WeatherSystem(gfx.scene);
@@ -453,9 +455,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-tp]').forEach((btn) => {
 // --- Menu & Drawer Navigation ---
 $('btn-continue').hidden = !hasSavedGame();
 $('btn-play').onclick = () => {
+  if (!currentVehicle) { $('menu-status').textContent = 'Vehicle loading — please wait'; return; }
+  setPaused(false);
   audio.unlock();
   audio.playUI('click');
-  setPaused(false);
 };
 $('btn-continue').onclick = () => {
   audio.unlock();
@@ -755,11 +758,20 @@ window.addEventListener('resize', () => gfx.resize());
 // --- Boot world ---
 void spawnVehicle(save.inVehicleId, new THREE.Vector3(save.position.x, 0, save.position.z), save.position.yaw).then(() => {
   $('menu-status').textContent = 'Ready · Local GLB Assets Loaded';
+}).catch((err: unknown) => {
+  console.error('Vehicle startup failed', err);
+  $('menu-status').textContent = 'Vehicle loading failed: ' + String(err);
 });
 
 // --- Main Loop ---
 function loop(): void {
-  requestAnimationFrame(loop);
+  requestAnimationFrame(() => {
+    try { loop(); } catch (err) {
+      console.error('Game frame failed', err);
+      $('menu-status').textContent = 'Game error: ' + String(err);
+      setPaused(true);
+    }
+  });
   const dt = Math.min(clock.getDelta(), 0.05);
   const elapsed = clock.elapsedTime;
   const inInterior = !!interiors.active;
@@ -983,4 +995,4 @@ function loop(): void {
   gfx.render();
 }
 
-loop();
+requestAnimationFrame(loop);
