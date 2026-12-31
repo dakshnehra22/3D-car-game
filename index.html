@@ -1,1 +1,373 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIGHT CIRCUIT</title><style>*{box-sizing:border-box}body{margin:0;background:#080d17;color:#fff;font:15px system-ui;overflow:hidden}canvas{display:block}#hud{position:absolute;bottom:28px;right:28px;text-align:right;text-shadow:0 2px 8px #000;pointer-events:none}#speed{font-size:76px;font-weight:800;line-height:1}#gear{color:#ff365f}#map{position:absolute;left:24px;bottom:24px;border:1px solid #77849a;border-radius:50%}header{position:absolute;top:20px;left:24px;letter-spacing:5px;font-weight:900}#menu{position:absolute;inset:0;background:linear-gradient(90deg,#080d17f5,#080d1766);padding:6vh 7vw;overflow:auto}h1{font-size:clamp(40px,8vw,100px);line-height:.9;margin:12px 0;letter-spacing:-4px}h1 span{color:#ff365f}button,select,input{font:inherit;color:white;background:#182333;border:1px solid #52617a;border-radius:6px;padding:10px;cursor:pointer}button:hover{background:#364961}#drive{background:#e52b50;border:0;font-weight:bold;padding:15px 40px}label{display:block;margin:12px 0}#touch{position:absolute;bottom:190px;left:15px;display:none;gap:8px}progress{accent-color:#ff365f;width:160px}@media(pointer:coarse){#touch{display:flex}#hud{bottom:12px;right:12px}#speed{font-size:48px}}#menu{background:linear-gradient(90deg,#080d17fa 0%,#080d17e8 25%,#080d1733 65%,transparent);padding:5vh 5vw}#menu h1{font-style:italic;letter-spacing:-5px;font-size:clamp(42px,7vw,90px)}.garage{width:min(340px,90vw);background:#101a29d9;border:1px solid #52617a;padding:18px;border-radius:12px;margin:18px 0}.garage h2{margin:8px 0;font-size:25px}.garage small{letter-spacing:3px;color:#a6b8d0}.switch{display:flex;gap:8px;align-items:center}.switch select{flex:1}#drive{width:min(340px,90vw);letter-spacing:2px}#menu[hidden]{display:none}details{max-width:340px;margin:12px 0;background:#101a29c9;padding:12px;border-radius:8px}summary{cursor:pointer}#interaction{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:#101825dd;padding:10px 20px;border-radius:8px;pointer-events:none}#interaction:empty{display:none}#touch{display:flex;position:absolute;inset:auto 12px 12px;justify-content:space-between;align-items:end;pointer-events:none;z-index:3;touch-action:none}#touch[hidden]{display:none}.pad{display:grid;grid-template-columns:repeat(3, minmax(48px,auto));gap:5px;pointer-events:auto}.actions{display:grid;grid-template-columns:repeat(2,minmax(65px,auto));gap:5px;pointer-events:auto}#touch button{background:#101825c9;padding:7px;min-height:44px;touch-action:none;user-select:none}#touch button:active{background:#b72a4b}#touch kbd{display:block;font-size:10px;color:#b9cce3}#menu{z-index:5}#map{bottom:165px;width:100px;height:100px}#hud{bottom:165px}#interaction{bottom:165px;max-width:50%;text-align:center}body>canvas:first-child{touch-action:none}@media(pointer:coarse){#touch kbd{display:none}#touch button{min-height:48px}#map{width:75px;height:75px}#hud{right:10px}#interaction{bottom:180px}}@media(max-width:420px){.pad{grid-template-columns:repeat(3,44px)}.actions{grid-template-columns:repeat(2,60px)}#touch button{font-size:11px;padding:4px}}#menu{padding:clamp(20px,5vh,60px) 6vw;background:linear-gradient(90deg,#05070dfc 0%,#080c16e8 34%,#080c1633 75%),linear-gradient(0deg,#05070de8,transparent 35%);font-family:system-ui;animation:menuIn .45s ease-out} @keyframes menuIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}#menu>small{color:#ff4968;letter-spacing:5px;font-weight:800}#menu h1{font-size:clamp(52px,9vw,120px);letter-spacing:-.075em;text-shadow:0 8px 40px #000;line-height:.82;margin:24px 0}#menu h1 span{color:#fff}#menu .tagline{letter-spacing:4px;color:#9daabd;font-size:12px}.garage{background:linear-gradient(135deg,#1c2735df,#0a101bdd);border:1px solid #ffffff26;border-left:3px solid #ff365f;border-radius:3px;width:min(390px,88vw);backdrop-filter:blur(12px)}#menu button,#menu select{border-radius:3px}#drive{width:min(390px,88vw);font-size:17px;background:linear-gradient(100deg,#e32248,#a51037);box-shadow:0 8px 30px #e3224833;text-align:left;padding:19px 24px}#drive:hover{filter:brightness(1.25);transform:translateX(3px)}.menu-secondary{display:flex;gap:8px;margin-top:10px;width:min(390px,88vw)}.menu-secondary button{flex:1}.menu-footer{font-size:11px;color:#a4b1c4;max-width:500px;line-height:1.7}.menu-version{position:absolute;right:5vw;top:5vh;color:#d0d7e3;letter-spacing:3px;font-size:11px}#menu details{max-width:390px;width:88vw;border:1px solid #ffffff20} @media(max-width:600px){#menu{padding:24px 6vw;background:linear-gradient(90deg,#05070ded,#080c1688)}.menu-version{position:static;margin-bottom:12px}#menu h1{font-size:60px}.garage{margin:12px 0}}@media(pointer:fine){#touch{display:none}#map{bottom:24px;width:150px;height:150px}#hud{bottom:24px}#interaction{bottom:30px}} #menu .menu-footer{border-top:1px solid #ffffff26;padding-top:12px} button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px} @media(prefers-reduced-motion:reduce){#menu{animation:none}}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><header>NIGHT CIRCUIT · <span id="camera">CHASE</span></header><canvas id="map" width="150" height="150"></canvas><div id="hud"><div id="speed">0</div>KM/H · GEAR <b id="gear">1</b><p><progress id="rpm" max="6500" value="800"></progress> RPM</p></div><div id="touch" hidden><div class="pad"><span></span><button data-key="KeyW"><kbd>W / ↑</kbd>▲</button><span></span><button data-key="KeyA"><kbd>A / ←</kbd>◀</button><button data-key="KeyS"><kbd>S / ↓</kbd>▼</button><button data-key="KeyD"><kbd>D / →</kbd>▶</button><button data-key="ShiftLeft" data-foot hidden><kbd>Shift</kbd>Sprint</button><button data-key="Space"><kbd>Space</kbd><span id="brakelabel">Brake</span></button><button data-key="ControlLeft" data-foot hidden><kbd>Ctrl</kbd>Crouch</button></div><div class="actions"><button data-action="KeyF"><kbd>F</kbd><span id="enterlabel">Exit car</span></button><button data-action="KeyC"><kbd>C</kbd>Camera</button><button data-action="KeyL"><kbd>L</kbd>Lights</button><button data-action="KeyH"><kbd>H</kbd>Horn</button><button data-action="KeyR"><kbd>R</kbd>Reset</button><button data-action="Escape"><kbd>Esc</kbd>Pause</button></div></div><div id="interaction"></div><section id="menu"><div class="menu-version">BUILD 5.0 / OPEN WORLD</div><small>NC / NIGHT CITY</small><h1>NIGHT<br><span>CIRCUIT</span></h1><p class="tagline">THE CITY NEVER SLEEPS.</p><div class="garage"><small>VEHICLE SELECTION</small><h2 id="carname">Vortex GT</h2><p id="carstats"></p><div class="switch"><button id="prevcar">‹</button><select id="carselect"><option value="0">Vortex GT</option><option value="1">Titan SUV</option><option value="2">Phantom Supercar</option><option value="3">Metro Sedan</option></select><button id="nextcar">›</button></div><label>Paint <input id="paint" type="color" value="#d21b35"></label></div><button id="drive">▶ &nbsp; PLAY / FREE ROAM</button><div class="menu-secondary"><button id="resume">Resume</button><button id="reset">Restart</button></div><details><summary>Graphics & weather settings</summary><label>Weather <select id="weather"><option value="rain">Rainy night</option><option value="night">Clear night</option><option value="fog">Fog</option><option value="day">Daylight</option></select></label><label>Graphics <select id="quality"><option value=".65">Low</option><option value="1">Medium</option><option value="1.5">High</option><option value="2">Ultra</option></select></label><button id="full">Fullscreen</button></details><p class="menu-footer">WASD / arrows · Space brake · C camera · L lights · H horn · R reset · Esc menu · F enter/exit · Shift sprint · Ctrl crouch · Space jump on foot · Click world for mouse camera</p><p id="error"></p></section><script>window.addEventListener('error',e=>document.getElementById('error').textContent='Game error: '+e.message);</script><script type="module" src="./game.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>NIGHT CIRCUIT 6.0 — Open-World 3D City</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b13'/%3E%3Cpath d='M14 48V16h8l20 22V16h8v32h-8L22 26v22z' fill='%23e52b50'/%3E%3C/svg%3E" />
+    <meta name="description" content="Explore a coastal open-world 3D metropolis with GLB vehicles, custom garages, enterable interiors, dynamic weather, traffic AI, missions, and cinematic WebGL2 graphics." />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <!-- Top Status Strip -->
+    <header id="topbar" hidden>
+      <div class="brand">NIGHT CIRCUIT <span id="top-location">DOWNTOWN</span></div>
+      <div class="top-stats">
+        <span id="clock-display">21:30</span>
+        <span class="sep">·</span>
+        <span id="cam-display">CHASE</span>
+        <span id="pursuit-stars" class="pursuit" hidden>★★★</span>
+      </div>
+    </header>
+
+    <!-- Rotating Minimap -->
+    <div id="minimap-wrap" hidden>
+      <canvas id="minimap" width="168" height="168"></canvas>
+      <div id="minimap-label">CITY MAP</div>
+    </div>
+
+    <!-- Top-Right Money & Mission -->
+    <div id="status-right" hidden>
+      <div id="cash-display">$125,000</div>
+      <div class="health-bar"><div id="health-fill"></div></div>
+      <div id="mission-card" hidden>
+        <div class="mission-head">
+          <span id="mission-title">Mission</span>
+          <span id="mission-timer">60s</span>
+        </div>
+        <p id="mission-desc"></p>
+        <div id="mission-reward">+$3,500</div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Vehicle Telemetry -->
+    <div id="speed-hud" hidden>
+      <div class="speed-row">
+        <div id="speed-val">0</div>
+        <div class="speed-meta">
+          <span class="unit">KM/H</span>
+          <span id="gear-val">1</span>
+        </div>
+      </div>
+      <div class="rpm-track"><div id="rpm-fill"></div></div>
+      <div class="indicators">
+        <span id="ind-left">◄</span>
+        <span id="ind-lights" class="on">LIGHTS</span>
+        <span id="ind-siren" hidden>SIREN</span>
+        <span id="ind-dmg" hidden>DMG</span>
+        <span id="ind-right">►</span>
+      </div>
+    </div>
+
+    <!-- Center Aim Crosshair -->
+    <div id="crosshair" hidden></div>
+
+    <!-- Center Toast Notification -->
+    <div id="toast" hidden></div>
+
+    <!-- Context Prompt -->
+    <div id="prompt" hidden></div>
+
+    <!-- Touch Controls (Hidden on desktop mouse devices) -->
+    <div id="touch-controls" hidden>
+      <div class="touch-pad">
+        <button data-key="KeyW">▲</button>
+        <button data-key="KeyA">◀</button>
+        <button data-key="KeyS">▼</button>
+        <button data-key="KeyD">▶</button>
+      </div>
+      <div class="touch-actions">
+        <button data-action="KeyF">Car</button>
+        <button data-action="KeyE">Use</button>
+        <button data-action="KeyC">Cam</button>
+        <button data-key="Space">Brk</button>
+        <button data-action="Escape">Menu</button>
+      </div>
+    </div>
+
+    <!-- HOME / PAUSE SCREEN -->
+    <section id="menu-overlay">
+      <div class="menu-panel">
+        <div class="menu-eyebrow">OPEN-WORLD METROPOLIS · BUILD 6.0</div>
+        <h1>NIGHT<br /><span>CIRCUIT</span></h1>
+        <p class="menu-tagline">DRIVE · EXPLORE · CUSTOMIZE · OWN THE COAST</p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn-primary">PLAY FREE ROAM</button>
+          <button id="btn-continue" class="btn-secondary" hidden>CONTINUE SAVED GAME</button>
+          <button id="btn-newgame" class="btn-ghost">NEW GAME</button>
+        </div>
+
+        <nav class="menu-nav">
+          <button data-panel="garage">Garage &amp; Mod Shop</button>
+          <button data-panel="character">Character</button>
+          <button data-panel="missions">Missions</button>
+          <button data-panel="settings">Settings</button>
+          <button data-panel="controls">Controls</button>
+          <button data-panel="credits">Credits</button>
+        </nav>
+
+        <div class="menu-footer">
+          <span id="menu-cash">Cash: $125,000</span>
+          <span id="menu-status">Loading assets…</span>
+        </div>
+      </div>
+
+      <!-- Subtle live vehicle badge on right side of menu -->
+      <div id="menu-car-badge">
+        <small>FEATURED VEHICLE</small>
+        <strong id="featured-car-name">Vortex GT</strong>
+        <span id="featured-car-stats">194 km/h · Supercar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE-OUT GARAGE / MODIFICATION SHOP DRAWER -->
+    <aside id="garage-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div>
+          <small>APEX MOD SHOP &amp; DEALERSHIP</small>
+          <h2 id="garage-car-title">Vortex GT</h2>
+        </div>
+        <button class="close-btn" data-close="garage-drawer">✕</button>
+      </div>
+      <div class="drawer-balance">Balance: <strong id="garage-cash">$125,000</strong></div>
+
+      <div class="drawer-body">
+        <div class="field-group">
+          <label>Select Vehicle</label>
+          <div class="row">
+            <button id="g-prev" class="mini-btn">‹</button>
+            <select id="g-vehicle-select"></select>
+            <button id="g-next" class="mini-btn">›</button>
+          </div>
+          <div id="g-ownership-row" class="ownership-row">
+            <span id="g-car-price">$0</span>
+            <button id="g-buy-car" class="btn-small">BUY VEHICLE</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3>Exterior &amp; Paint</h3>
+        <div class="grid-2">
+          <label>Body Color <input id="g-color" type="color" value="#d21b35" /></label>
+          <label>Rim Color <input id="g-rim" type="color" value="#c8d0dc" /></label>
+        </div>
+        <label>Paint Finish
+          <select id="g-finish">
+            <option value="metallic">Metallic Clearcoat (Free)</option>
+            <option value="gloss">Liquid Gloss ($500)</option>
+            <option value="matte">Stealth Matte ($900)</option>
+          </select>
+        </label>
+        <label>Spoiler ($1,500–$4,200)
+          <select id="g-spoiler">
+            <option value="none">Stock / None</option>
+            <option value="lip">Carbon Lip (+$1,500)</option>
+            <option value="gt">GT Wing (+$2,800)</option>
+            <option value="wing">Aero Race Wing (+$4,200)</option>
+          </select>
+        </label>
+        <label>Front Bumper
+          <select id="g-bumper">
+            <option value="stock">Stock</option>
+            <option value="sport">Sport Splitter (+$1,800)</option>
+            <option value="aero">Aero Track Bumper (+$3,400)</option>
+          </select>
+        </label>
+        <label>Body Kit
+          <select id="g-kit">
+            <option value="stock">Stock</option>
+            <option value="wide">Widebody Skirts (+$3,600)</option>
+            <option value="carbon">Full Carbon Trim (+$5,500)</option>
+          </select>
+        </label>
+        <label>Window Tint <input id="g-tint" type="range" min="0" max="0.9" step="0.05" value="0.35" /></label>
+        <label>Neon Underglow
+          <select id="g-neon">
+            <option value="">Off</option>
+            <option value="#22d3ee">Cyan Glow (+$1,200)</option>
+            <option value="#ff365f">Crimson Glow (+$1,200)</option>
+            <option value="#10b981">Emerald Glow (+$1,200)</option>
+            <option value="#facc15">Gold Glow (+$1,200)</option>
+            <option value="#f97316">Sunset Glow (+$1,200)</option>
+          </select>
+        </label>
+        <label>Suspension Height <input id="g-susp" type="range" min="-0.12" max="0.16" step="0.01" value="0" /></label>
+
+        <div class="divider"></div>
+        <h3>Performance Tuning</h3>
+        <div class="upgrade-row"><span>Engine (Lv <b id="g-eng-lv">0</b>/3)</span><button id="g-eng-up" class="btn-small">Upgrade $4,500</button></div>
+        <div class="upgrade-row"><span>Brakes (Lv <b id="g-brk-lv">0</b>/3)</span><button id="g-brk-up" class="btn-small">Upgrade $3,000</button></div>
+        <div class="upgrade-row"><span>Handling (Lv <b id="g-hnd-lv">0</b>/3)</span><button id="g-hnd-up" class="btn-small">Upgrade $3,500</button></div>
+        <div class="upgrade-row"><span>Repair Damage</span><button id="g-repair" class="btn-small">Repair $600</button></div>
+      </div>
+      <div class="drawer-footer">
+        <button id="g-apply" class="btn-primary full">SAVE &amp; DRIVE VEHICLE</button>
+      </div>
+    </aside>
+
+    <!-- CHARACTER CUSTOMIZATION DRAWER -->
+    <aside id="character-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div>
+          <small>WARDROBE &amp; STYLE</small>
+          <h2>Character Customization</h2>
+        </div>
+        <button class="close-btn" data-close="character-drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <label>Character Rig
+          <select id="c-model">
+            <option value="xbot">Athletic Civilian (Full Native Rig)</option>
+            <option value="michelle">Michelle Civilian (Retargeted Rig)</option>
+          </select>
+        </label>
+        <div class="grid-2">
+          <label>Outfit Color <input id="c-outfit" type="color" value="#1e3a5f" /></label>
+          <label>Accent Color <input id="c-accent" type="color" value="#e52b50" /></label>
+        </div>
+        <label>Height Scale <input id="c-height" type="range" min="0.88" max="1.12" step="0.02" value="1.0" /></label>
+        <div class="divider"></div>
+        <h3>Quick Presets</h3>
+        <div class="preset-grid">
+          <button class="btn-ghost" data-style="urban">Urban Night</button>
+          <button class="btn-ghost" data-style="street">Street Racer</button>
+          <button class="btn-ghost" data-style="coastal">Coastal Casual</button>
+          <button class="btn-ghost" data-style="formal">Executive</button>
+        </div>
+        <button id="c-apply" class="btn-primary full">SAVE APPEARANCE</button>
+      </div>
+    </aside>
+
+    <!-- MISSIONS & FAST TRAVEL DRAWER -->
+    <aside id="missions-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div>
+          <small>CITY DISPATCH</small>
+          <h2>Missions &amp; Challenges</h2>
+        </div>
+        <button class="close-btn" data-close="missions-drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p class="muted">Completed: <b id="m-completed">0</b> · Arena High Score: <b id="m-arena">0</b></p>
+        <button class="mission-btn" data-mission="delivery"><strong>Express Delivery</strong><span>Beach Pier · +$3,500</span></button>
+        <button class="mission-btn" data-mission="race"><strong>Midnight Circuit Race</strong><span>5 Checkpoints · +$8,000</span></button>
+        <button class="mission-btn" data-mission="taxi"><strong>VIP Taxi Fare</strong><span>Grand Hotel · +$4,200</span></button>
+        <button class="mission-btn" data-mission="parking"><strong>Precision Parking</strong><span>Plaza Bay · +$2,500</span></button>
+        <button class="mission-btn" data-mission="pursuit"><strong>Arcade Pursuit Escape</strong><span>Evade NCPD · +$6,500</span></button>
+        <div class="divider"></div>
+        <h3>Quick Travel to Landmark</h3>
+        <div class="preset-grid">
+          <button class="btn-ghost" data-tp="house">Your House</button>
+          <button class="btn-ghost" data-tp="garage">Mod Shop</button>
+          <button class="btn-ghost" data-tp="dealership">Dealership</button>
+          <button class="btn-ghost" data-tp="mall">Metro Mall</button>
+          <button class="btn-ghost" data-tp="hotel">Grand Hotel</button>
+          <button class="btn-ghost" data-tp="police">Police HQ</button>
+          <button class="btn-ghost" data-tp="restaurant">Night Bistro</button>
+          <button class="btn-ghost" data-tp="arena">Pulse Arena</button>
+          <button class="btn-ghost" data-tp="park">Central Park</button>
+          <button class="btn-ghost" data-tp="beach">Sunset Beach</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SETTINGS DRAWER -->
+    <aside id="settings-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div>
+          <small>SYSTEM</small>
+          <h2>Graphics &amp; Audio</h2>
+        </div>
+        <button class="close-btn" data-close="settings-drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <label>Graphics Preset
+          <select id="s-preset">
+            <option value="low">Low (Performance)</option>
+            <option value="medium">Medium (Balanced)</option>
+            <option value="high">High (Recommended)</option>
+            <option value="ultra">Ultra (4K Shadows)</option>
+          </select>
+        </label>
+        <label>Weather
+          <select id="s-weather">
+            <option value="night">Clear Night</option>
+            <option value="rain">Rain &amp; Thunder</option>
+            <option value="sunset">Golden Sunset</option>
+            <option value="fog">Coastal Fog</option>
+            <option value="day">Bright Daylight</option>
+          </select>
+        </label>
+        <label>Time of Day (<span id="s-time-val">21:30</span>)
+          <input id="s-time" type="range" min="0" max="24" step="0.25" value="21.5" />
+        </label>
+        <label class="checkbox-row"><input id="s-cycle" type="checkbox" checked /> Dynamic Day-Night Cycle</label>
+        <label>Field of View (<span id="s-fov-val">68</span>°)
+          <input id="s-fov" type="range" min="52" max="90" step="1" value="68" />
+        </label>
+        <label>Mouse Sensitivity (<span id="s-sens-val">1.0</span>x)
+          <input id="s-sens" type="range" min="0.4" max="2.4" step="0.1" value="1.0" />
+        </label>
+        <label>Master Volume
+          <input id="s-vol" type="range" min="0" max="1" step="0.05" value="0.7" />
+        </label>
+        <label class="checkbox-row"><input id="s-music" type="checkbox" checked /> Background Synth Music</label>
+        <label class="checkbox-row"><input id="s-mute" type="checkbox" /> Mute All Audio</label>
+        <button id="s-fullscreen" class="btn-ghost full">Toggle Fullscreen</button>
+        <button id="s-save-now" class="btn-primary full">Save Game Progress</button>
+      </div>
+    </aside>
+
+    <!-- CONTROLS DRAWER -->
+    <aside id="controls-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div><small>INPUT GUIDE</small><h2>Controls</h2></div>
+        <button class="close-btn" data-close="controls-drawer">✕</button>
+      </div>
+      <div class="drawer-body controls-list">
+        <div><kbd>W A S D / Arrows</kbd><span>Drive / Move</span></div>
+        <div><kbd>Space</kbd><span>Handbrake / Drift / Jump</span></div>
+        <div><kbd>Shift</kbd><span>Sprint on foot</span></div>
+        <div><kbd>Ctrl</kbd><span>Crouch / Sneak on foot</span></div>
+        <div><kbd>F</kbd><span>Enter / Exit Vehicle (or take NPC car)</span></div>
+        <div><kbd>E</kbd><span>Interact (Doors, Interiors, Bench, TV, Bed)</span></div>
+        <div><kbd>C</kbd><span>Cycle Camera Mode</span></div>
+        <div><kbd>L</kbd><span>Toggle Headlights</span></div>
+        <div><kbd>Z / X</kbd><span>Left / Right Turn Indicators</span></div>
+        <div><kbd>H</kbd><span>Horn</span></div>
+        <div><kbd>V</kbd><span>Emergency Siren (Police/EMS)</span></div>
+        <div><kbd>Q / Right Click</kbd><span>Toggle Pulse Aiming</span></div>
+        <div><kbd>Left Click</kbd><span>Fire Fictional Pulse Blaster (while aiming)</span></div>
+        <div><kbd>R</kbd><span>Reset Vehicle upright</span></div>
+        <div><kbd>M</kbd><span>Open Missions / Fast Travel</span></div>
+        <div><kbd>G</kbd><span>Open Garage Customizer</span></div>
+        <div><kbd>Esc</kbd><span>Pause / Home Screen</span></div>
+      </div>
+    </aside>
+
+    <!-- CREDITS DRAWER -->
+    <aside id="credits-drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <div><small>ATTRIBUTIONS</small><h2>Credits &amp; Licenses</h2></div>
+        <button class="close-btn" data-close="credits-drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p><strong>NIGHT CIRCUIT 6.0</strong> — Open-world browser driving &amp; exploration rebuild built with Three.js, TypeScript, WebGL2 &amp; Vite.</p>
+        <p class="muted"><strong>Vehicles &amp; Characters:</strong><br />
+          • Ferrari GLB &amp; AO map — Three.js Examples (MIT)<br />
+          • Xbot &amp; Michelle — Three.js / Mixamo Examples (MIT)<br />
+          • CesiumMan — Khronos glTF-Sample-Assets (CC BY 4.0)<br />
+          • Sedan, EV Coupe, Taxi, Truck, Ambulance, Fire Engine, Bus, Bike — kayquer/kit-cidade-lowpoly (CC0 1.0)<br />
+          • SUV &amp; Pickup — nbogie/three-js-cars-2 (CC BY 4.0)
+        </p>
+        <p class="muted"><strong>HDRI Environments:</strong><br />
+          • moonless_golf, venice_sunset, blouberg_sunrise_2 — Poly Haven / Three.js (CC0)
+        </p>
+        <p class="muted"><strong>Audio:</strong> 100% original procedural Web Audio synthesis.</p>
+      </div>
+    </aside>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
