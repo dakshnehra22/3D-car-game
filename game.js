@@ -19,6 +19,26 @@ for(let i=-3;i<=3;i++){box(18,.12,430,i*60,0,0,road);box(430,.12,18,0,.005,i*60,
 const reflection=new Reflector(new T.PlaneGeometry(2.4,4.5),{textureWidth:768,textureHeight:768,color:0x454954});reflection.rotation.x=-Math.PI/2;reflection.position.set(5,.082,12);reflection.visible=false;scene.add(reflection);
 for(let x=-3;x<3;x++)for(let z=-3;z<3;z++){let cx=x*60+30,cz=z*60+30;box(41,.35,41,cx,.12,cz,curb);for(let a of [-10,10])for(let b of [-10,10]){let h=12+rand()*65,w=13+rand()*4,d=13+rand()*4;box(w,h,d,cx+a,h/2+.3,cz+b,buildings);box(w+.5,.4,d+.5,cx+a,h+.4,cz+b,mat(0x252c38));obstacles.push([cx+a,cz+b,w/2+1.3,d/2+1.3]);if(rand()<.35)box(w,.5,.2,cx+a,4,cz+b-d/2-.1,glow(rand()<.5?0x16bfff:0xff247c));}}
 const pole=mat(0x303843),lamp=glow(0xffd6a0);for(let z=-190;z<=190;z+=24)for(let x of [-10,10]){box(.15,6,.15,x,3,z,pole);box(2,.12,.15,x-Math.sign(x),6,z,pole);box(.65,.16,.35,x-Math.sign(x)*2,5.9,z,lamp);if(Math.abs(z)<60){const l=new T.PointLight(0xffc58c,28,20,2);l.position.set(x-Math.sign(x)*2,5.6,z);scene.add(l)}}
+// Streetscape: pedestrian crossings, street trees, storefronts and bus shelters.
+const bark=mat(0x594434),leaf=mat(0x315b38),whiteLine=mat(0xdadbd2),shopGlass=mat(0x243e4c,.65,.2);
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+ const x=i*60,z=j*60;
+ for(let k=-3;k<=3;k++){
+ box(.65,.018,3,x+k*1.7,.085,z+7,whiteLine);
+ box(3,.018,.65,x+7,.085,z+k*1.7,whiteLine);
+ }
+}
+for(let i=-3;i<3;i++)for(let j=-3;j<3;j++){
+ const x=i*60+12,z=j*60+30;
+ mesh(new T.CylinderGeometry(.16,.25,3.4,8),bark,x,1.9,z);
+ mesh(new T.IcosahedronGeometry(1.65,1),leaf,x,4,z);
+ box(2.5,.15,.65,x+1.8,.65,z,trimCity());
+ box(.12,.6,.55,x+.85,.3,z,pole);box(.12,.6,.55,x+2.75,.3,z,pole);
+ const bx=i*60+20,bz=j*60+20;
+ box(5,2.6,.18,bx,1.7,bz-8.7,shopGlass);
+ box(5.5,.3,1.4,bx,3.2,bz-9,glow(0x8acbff));
+}
+function trimCity(){return bark}
 const car=new T.Group();scene.add(car);const paint=new T.MeshPhysicalMaterial({color:0xd21b35,metalness:.8,roughness:.32,clearcoat:1,clearcoatRoughness:.18});const glass=new T.MeshPhysicalMaterial({color:0x172b40,metalness:.5,roughness:.12,clearcoat:1});const black=mat(0x101116),rim=mat(0xb5bbc8,.9,.22);function hull(points,width,m){const s=new T.Shape();points.forEach(([z,y],i)=>i?s.lineTo(z,y):s.moveTo(z,y));s.closePath();const g=new T.ExtrudeGeometry(s,{depth:width,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:3,steps:1});g.translate(0,0,-width/2);g.rotateY(Math.PI/2);return mesh(g,m,0,0,0,car)}
 hull([[-2.3,.42],[-2.15,.85],[-1.25,1],[1.55,.91],[2.25,.65],[2.3,.42]],1.95,paint);hull([[-1.05,.91],[-.48,1.48],[.55,1.48],[1.3,.9]],1.55,glass);box(1.5,.09,.95,0,1.5,0,paint,car);box(1.8,.1,.35,0,.4,-2.2,black,car);box(1.9,.1,.38,0,1.02,1.98,black,car);for(const x of [-.68,.68]){box(.55,.13,.09,x,.78,-2.27,glow(0xe0f4ff),car);box(.55,.12,.09,x,.75,2.27,glow(0xff1734),car)}const wheels=[];for(let x of [-1.02,1.02])for(let z of [-1.43,1.43]){const pivot=new T.Group();pivot.position.set(x,.42,z);car.add(pivot);const spin=new T.Group();pivot.add(spin);for(const [rad,w,m] of [[.43,.36,black],[.28,.38,rim]]){const o=mesh(new T.CylinderGeometry(rad,rad,w,32),m,0,0,0,spin);o.rotation.z=Math.PI/2}for(let k=0;k<5;k++){const spoke=box(.39,.055,.05,0,0,0,black,spin);spoke.rotation.x=k*Math.PI/5}wheels.push({pivot,spin,z})}
 // Detailed procedural vehicle trim, shared by all garage variants.
@@ -47,7 +67,7 @@ for(const [id,key,event] of [['paint','nc-paint','oninput'],['finish','nc-finish
 $('weather').onchange=e=>{weather=e.target.value;rain.visible=weather==='rain';scene.fog.density=weather==='fog'?.025:.006;scene.background.set(weather==='day'?0x9bb9d8:0x101a30);scene.fog.color.copy(scene.background);sun.intensity=weather==='day'?3:1.5;reflection.visible=weather==='rain'};$('quality').onchange=e=>{const q=Number(e.target.value);renderer.setPixelRatio(Math.min(devicePixelRatio,q));composer.setPixelRatio(Math.min(devicePixelRatio,q));bloom.enabled=q>=1;localStorage.setItem('night-quality',q)};$('quality').value=localStorage.getItem('night-quality')||'1';$('quality').onchange({target:$('quality')});
 function key(k){if(k==='KeyF'&&!paused){if(player.toggle(speed)){speed=0;if(gain)gain.gain.value=player.active?0:.025}}if(k==='KeyC'){if(player.active)player.cameraToggle();else mode=(mode+1)%6;}if(k==='KeyL'){lights=!lights;headlights.forEach(l=>l.visible=lights)}if(k==='Escape')pause(!paused);if(k==='KeyR'){car.position.set(0,0,0);heading=speed=0}if(k==='KeyH'&&audio){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=340;g.gain.value=.08;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.3)}}onkeydown=e=>{keys[e.code]=true;if(!e.repeat)key(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()};onkeyup=e=>keys[e.code]=false;onblur=()=>Object.keys(keys).forEach(k=>keys[k]=false);document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.key]=false});
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>key(b.dataset.action));
-const map=$('map').getContext('2d');function minimap(){map.fillStyle='#101825';map.fillRect(0,0,150,150);map.strokeStyle='#465369';map.lineWidth=5;for(let i=-3;i<=3;i++){let p=75+i*20;map.beginPath();map.moveTo(p,0);map.lineTo(p,150);map.moveTo(0,p);map.lineTo(150,p);map.stroke()}map.fillStyle='#ff345b';map.beginPath();map.arc(75+(player.active?player.body:car).position.x/3,75+(player.active?player.body:car).position.z/3,4,0,7);map.fill()}
+const map=$('map').getContext('2d');function minimap(){map.fillStyle='#101825';map.fillRect(0,0,150,150);map.strokeStyle='#465369';map.lineWidth=5;for(let i=-3;i<=3;i++){let p=75+i*20;map.beginPath();map.moveTo(p,0);map.lineTo(p,150);map.moveTo(0,p);map.lineTo(150,p);map.stroke()}map.fillStyle='#00eaff';map.beginPath();map.arc(75+checkpoints[progress][0]/3,75+checkpoints[progress][1]/3,3,0,7);map.fill();map.fillStyle='#ff345b';map.beginPath();map.arc(75+(player.active?player.body:car).position.x/3,75+(player.active?player.body:car).position.z/3,4,0,7);map.fill()}
 const checkpoints=[[0,-60],[60,-60],[60,60],[-60,60],[-60,0],[0,0]];
 let progress=0,money=0;try{money=Math.max(0,Number(localStorage.getItem('nc-money'))||0)}catch{}
 const checkpoint=new T.Mesh(new T.TorusGeometry(3,.12,12,48),new T.MeshBasicMaterial({color:0x00eaff}));checkpoint.rotation.x=-Math.PI/2;scene.add(checkpoint);
