@@ -51,6 +51,7 @@ let lightsOn = true;
 let turnDir = 0;
 let sirenOn = false;
 let paused = true;
+let startRequested = false;
 let openDrawerId: string | null = null;
 let garageMode = false;
 let saveCooldown = 0;
@@ -455,10 +456,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-tp]').forEach((btn) => {
 // --- Menu & Drawer Navigation ---
 $('btn-continue').hidden = !hasSavedGame();
 $('btn-play').onclick = () => {
-  if (!currentVehicle) { $('menu-status').textContent = 'Vehicle loading — please wait'; return; }
-  setPaused(false);
+  startRequested = true;
   audio.unlock();
   audio.playUI('click');
+  setPaused(false);
 };
 $('btn-continue').onclick = () => {
   audio.unlock();
@@ -757,10 +758,12 @@ window.addEventListener('resize', () => gfx.resize());
 
 // --- Boot world ---
 void spawnVehicle(save.inVehicleId, new THREE.Vector3(save.position.x, 0, save.position.z), save.position.yaw).then(() => {
-  $('menu-status').textContent = 'Ready · Local GLB Assets Loaded';
+  $('menu-status').textContent = '';
+  if (startRequested) setPaused(false);
 }).catch((err: unknown) => {
   console.error('Vehicle startup failed', err);
-  $('menu-status').textContent = 'Vehicle loading failed: ' + String(err);
+  setPaused(true);
+  $('menu-status').textContent = 'Vehicle startup failed: ' + String(err);
 });
 
 // --- Main Loop ---
