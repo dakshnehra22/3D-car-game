@@ -378,11 +378,6 @@
         if (status) status.textContent = 'Loading error: ' + String(e.reason);
       });
     </script>
-    <script type="module">
-      import('./src/main.ts').catch(error => {
-        console.error(error);
-        document.getElementById('menu-status').textContent = 'Startup failed: ' + String(error);
-      });
-    </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
